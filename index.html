@@ -606,6 +606,7 @@
 
     let model, webcam, ctx, maxPredictions, ytPlayer;
     let lastGesture = null, lastActionAt = 0;
+    let flashShown = false;
 
     // ── YOUTUBE ──────────────────────────────────────────────
     function onYouTubeIframeAPIReady() {
@@ -623,6 +624,7 @@
               iframe.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:none;";
             }
             addLog("🎬", "YouTube player ready — gestures will control this player");
+            showFlash("▶️");
           }
         }
       });
@@ -784,6 +786,8 @@
 
     // ── UI HELPERS ───────────────────────────────────────────
     function showFlash(icon) {
+      if (flashShown) return;
+      flashShown = true;
       const el = document.getElementById("gesture-flash");
       document.getElementById("flash-icon").textContent = icon;
       el.classList.remove("show");
